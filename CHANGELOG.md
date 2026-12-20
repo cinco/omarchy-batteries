@@ -4,6 +4,16 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-20
+
+### Fixed
+
+- With the percentage shown, packs no longer sit too far apart on Omarchy 4.6.
+  Its `BarIconButton` now widens the slot for the label by itself, and the
+  plugin was still doubling it. Older Omarchy versions keep the same layout.
+- The open-panel mark uses the painted width Omarchy 4.6 reports, when
+  available.
+
 ## [1.1.0] - 2026-11-02
 
 ### Added
@@ -66,6 +76,7 @@ All notable changes to this plugin. The format follows
   (`clonedFrom: omarchy.power`), and the existing keybinding and menu
   entries keep working.
 
+[1.1.1]: https://github.com/cinco/omarchy-batteries/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/cinco/omarchy-batteries/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/cinco/omarchy-batteries/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/cinco/omarchy-batteries/compare/v1.0.0...v1.0.1
