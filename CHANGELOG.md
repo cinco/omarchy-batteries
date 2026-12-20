@@ -4,6 +4,14 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-20
+
+### Fixed
+
+- On Qt 6.12, the panel's battery fill no longer falls back to black, with a
+  warning in the log, while the widget has no bar yet. Qt's new `Color` type
+  was shadowing Omarchy's.
+
 ## [1.1.1] - 2026-12-20
 
 ### Fixed
@@ -76,6 +84,7 @@ All notable changes to this plugin. The format follows
   (`clonedFrom: omarchy.power`), and the existing keybinding and menu
   entries keep working.
 
+[1.1.2]: https://github.com/cinco/omarchy-batteries/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/cinco/omarchy-batteries/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/cinco/omarchy-batteries/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/cinco/omarchy-batteries/compare/v1.0.1...v1.0.2
