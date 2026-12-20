@@ -28,11 +28,14 @@ Panel {
   // a single pack or a vertical bar keeps the one aggregate button.
   readonly property bool perPack: multiBattery && !button.vertical
   // The open-panel mark, instead of the icon-sized fraction of the slot the
-  // bar falls back to: a single pack with the percentage takes the glyph
-  // width, as omarchy.power does; several packs take packRow's painted extent,
+  // bar falls back to: a single pack with the percentage takes the width
+  // omarchy.power does (label and glyph, or only the glyph before Omarchy
+  // exposed paintedContentWidth); several packs take packRow's painted extent,
   // labels included.
   readonly property real openPanelIndicatorWidth: button.vertical ? 0
-    : (perPack ? packRow.paintedExtent : (showPercentage ? button.glyphPaintedWidth : 0))
+    : (perPack ? packRow.paintedExtent : (showPercentage
+      ? (button.paintedContentWidth !== undefined ? button.paintedContentWidth : button.glyphPaintedWidth)
+      : 0))
   readonly property bool batteryPresent: {
     var device = UPower.displayDevice
     return !!(device && device.isPresent)
@@ -475,7 +478,8 @@ Panel {
 
   // A single pack, or any vertical bar, uses one BarIconButton exactly like
   // the built-in omarchy.power widget: `text` is the glyph, `labelText` the
-  // percentage.
+  // percentage. Newer Omarchy widens the slot for the label by itself
+  // (labelExtent); only older versions need the doubled slot.
   BarIconButton {
     id: button
     anchors.fill: parent
@@ -483,7 +487,7 @@ Panel {
     visible: !root.perPack
     text: root.batteryIcon()
     labelText: root.showPercentage && !vertical ? Math.round(root.batteryFraction * 100) + "%" : ""
-    slotSize: Style.bar.iconSlot * (root.showPercentage && !vertical ? 2 : 1)
+    slotSize: Style.bar.iconSlot * (root.showPercentage && !vertical && button.labelExtent === undefined ? 2 : 1)
     tooltipText: ""
     onPressed: function(b) { root.handlePress(b) }
   }
@@ -526,13 +530,14 @@ Panel {
         bar: root.bar
         text: root.deviceIcon(modelData)
         labelText: root.showPercentage ? root.devicePercentage(modelData) + "%" : ""
-        slotSize: Style.bar.iconSlot * (root.showPercentage ? 2 : 1)
+        slotSize: Style.bar.iconSlot * (root.showPercentage && packButton.labelExtent === undefined ? 2 : 1)
         tooltipText: ""
-        // Width of what BarIconButton paints. Mirrors its content.width
-        // (canvasSize + label + Style.space(4)), which it does not expose:
-        // keep in sync with Ui/BarIconButton.qml.
-        readonly property real contentWidth: canvasSize
-          + (labelText !== "" ? pctMetrics.advanceWidth + Style.space(4) : 0)
+        // Width of what BarIconButton paints. Older Omarchy does not expose
+        // it, so there it mirrors content.width in Ui/BarIconButton.qml
+        // (canvasSize + label + Style.space(4)).
+        readonly property real contentWidth: labelText === "" ? canvasSize
+          : packButton.paintedContentWidth !== undefined ? packButton.paintedContentWidth
+          : canvasSize + pctMetrics.advanceWidth + Style.space(4)
         onPressed: function(b) { root.handlePress(b) }
 
         TextMetrics {
